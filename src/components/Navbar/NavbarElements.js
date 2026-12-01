@@ -7,7 +7,7 @@ const secondary = '#0095ff';
 const textColor = '#fff';
 
 export const Nav = styled.nav`
-  background: ${({ scrollNav }) => (scrollNav ? '#00223D' : 'transparent')};
+  background: ${({ $scrollNav }) => ($scrollNav ? '#00223D' : 'transparent')};
   height: 10vh;
   margin-top: -10vh;
   display: flex;
@@ -17,8 +17,8 @@ export const Nav = styled.nav`
   position: sticky;
   top: 0;
   z-index: 10;
-  box-shadow: ${({ scrollNav }) =>
-    scrollNav ? '0px 3px 10px rgba(0, 0, 0, 0.4)' : ''};
+  box-shadow: ${({ $scrollNav }) =>
+    $scrollNav ? '0px 3px 10px rgba(0, 0, 0, 0.4)' : ''};
 
   @media screen and (max-width: 1100px) {
     transition: 0.8s all ease;

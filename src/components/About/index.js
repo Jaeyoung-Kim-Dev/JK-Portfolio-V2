@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import Flip from 'react-reveal/Flip';
-import Fade from 'react-reveal/Fade';
+import { Cascade, Reveal } from 'react-awesome-reveal';
 import technologies from './technologies.json';
+import { resolveAsset } from '../../utils/resolveAsset';
 import {
   AboutContainer,
   AboutWrapper,
@@ -47,39 +47,29 @@ const About = () => {
           <AboutRow>
             <Column1>
               <ImgWrap>
-                <Flip left>
-                  <Bubble bgCorlor={bgColor}>{currentBubble}</Bubble>
-                </Flip>
+                <Reveal
+                  keyframes={[
+                    { opacity: 0, transform: 'perspective(400px) rotateY(90deg)' },
+                    { opacity: 1, transform: 'perspective(400px) rotateY(0deg)' },
+                  ]}
+                >
+                  <Bubble $bgCorlor={bgColor}>{currentBubble}</Bubble>
+                </Reveal>
                 <Img
-                  src={
-                    require(`../../images/about/me${photoNumber}.jpg`)?.default
-                  }
+                  src={resolveAsset(
+                    require(`../../images/about/me${photoNumber}.jpg`)
+                  )}
                   alt={'me'}
                   onClick={myNextPhoto}
                 />
               </ImgWrap>
             </Column1>
             <Column2>
-              <Fade right cascade>
+              <Cascade from='right'>
                 {/* <TopLine>ABOUT</TopLine> */}
                 <Heading>Hello, everyone!</Heading>
                 <Subtitle>
-                  As a software developer, I like to view myself as
-                  self-motivated, cooperative, well organized, and a dedicated
-                  team player. Solving a challenging problem fuels me. Using
-                  both sides of my brain can be challenging but trying to
-                  improve my creative and analytical skills.
-                </Subtitle>
-                <Subtitle>
-                  Since starting my diploma in software development from{' '}
-                  <Link
-                    href='https://www.sait.ca/programs-and-courses/full-time-studies/diplomas/information-technology'
-                    rel='noreferrer'
-                    target='_blank'
-                  >
-                    Southern Alberta Institute of Technology
-                  </Link>{' '}
-                  in{' '}
+                  I&apos;m a{' '}
                   <Link
                     href='https://goo.gl/maps/JETtmSSc4aV6cG7k6'
                     rel='noreferrer'
@@ -87,12 +77,29 @@ const About = () => {
                   >
                     Calgary
                   </Link>
-                  , I studied hard (GPA 3.84) and won an award and a
-                  scholarship.
+                  -based Full-Stack Software Developer with over 5 years of
+                  experience designing, building, and modernizing production
+                  enterprise web applications. Solving challenging problems
+                  fuels me—from crafting reusable UI architectures to optimizing
+                  search performance and resolving root-cause production issues.
                 </Subtitle>
                 <Subtitle>
-                  The technologies below are what I've been working with these
-                  days.
+                  Since graduating from{' '}
+                  <Link
+                    href='https://www.sait.ca/programs-and-courses/full-time-studies/diplomas/information-technology'
+                    rel='noreferrer'
+                    target='_blank'
+                  >
+                    Southern Alberta Institute of Technology
+                  </Link>
+                  , I&apos;ve led engineering delivery, reduced technical debt,
+                  mentored teammates through peer code reviews, and adopted
+                  AI-assisted workflows across financial analytics, supply
+                  management, and e-commerce platforms.
+                </Subtitle>
+                <Subtitle>
+                  Along with AWS, SQL/NoSQL databases, and Docker, the
+                  technologies below are what I&apos;ve been working with most.
                 </Subtitle>
                 <TechWrapper>
                   {technologies.map((tech, key) => (
@@ -101,7 +108,7 @@ const About = () => {
                     </TechIconWrapper>
                   ))}
                 </TechWrapper>
-              </Fade>
+              </Cascade>
             </Column2>
           </AboutRow>
         </AboutWrapper>

@@ -10,9 +10,10 @@ import {
   SidebarBtn,
 } from './SidebarElements';
 import navItems from '../Navbar/navItems.json';
+import { resolveAsset } from '../../utils/resolveAsset';
 
 const Sidebar = ({ isOpen, toggle }) => (
-  <SidebarContainer isOpen={isOpen} onClick={toggle}>
+  <SidebarContainer $isOpen={isOpen} onClick={toggle}>
     <Icon onClick={toggle}>
       <CloseIcon />
     </Icon>
@@ -31,7 +32,7 @@ const Sidebar = ({ isOpen, toggle }) => (
       </SidebarMenu>
       <SideBtnWrap>
         <a
-          href={require('../../Resume_Jaeyoung_Kim.pdf')?.default}
+          href={resolveAsset(require('../../Resume_Jaeyoung_Kim.pdf'))}
           target='_blank'
           rel='noopener noreferrer'
           download

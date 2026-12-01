@@ -1,5 +1,6 @@
 import React from 'react';
-import Fade from 'react-reveal/Fade';
+import { Cascade } from 'react-awesome-reveal';
+import { resolveAsset } from '../../utils/resolveAsset';
 import {
   BlogContainer,
   BlogWrapper,
@@ -23,13 +24,13 @@ const Blog = () => {
             <Column1>
               <ImgWrap>
                 <Img
-                  src={require('../../images/blog.jpg')?.default}
+                  src={resolveAsset(require('../../images/blog.jpg'))}
                   alt={'me'}
                 />
               </ImgWrap>
             </Column1>
             <Column2>
-              <Fade right cascade>
+              <Cascade from='right'>
                 <Heading>Learning something new!</Heading>
                 <Subtitle>
                   This blog is my knowledge of software development that I want
@@ -45,7 +46,7 @@ const Blog = () => {
                     MY BLOG
                   </ButtonA>
                 </BtnWrap>
-              </Fade>
+              </Cascade>
             </Column2>
           </BlogRow>
         </BlogWrapper>

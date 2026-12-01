@@ -92,7 +92,7 @@ export const Bubble = styled.div`
   border-radius: 30px;
   transform: translate(-25px, -50%);
   color: #fff;
-  background: ${({ bgCorlor }) => bgCorlor};
+  background: ${({ $bgCorlor }) => $bgCorlor};
   padding: 15px;
 
   &:before {
@@ -100,9 +100,9 @@ export const Bubble = styled.div`
     width: 0px;
     height: 0px;
     position: absolute;
-    border-right: 24px solid ${({ bgCorlor }) => bgCorlor};
+    border-right: 24px solid ${({ $bgCorlor }) => $bgCorlor};
     border-left: 12px solid transparent;
-    border-top: 12px solid ${({ bgCorlor }) => bgCorlor};
+    border-top: 12px solid ${({ $bgCorlor }) => $bgCorlor};
     border-bottom: 20px solid transparent;
     left: 70px;
     bottom: -24px;

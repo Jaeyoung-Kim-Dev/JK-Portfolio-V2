@@ -13,7 +13,8 @@ import {
 } from './NavbarElements';
 import navItems from './navItems.json';
 import { FaBars } from 'react-icons/fa';
-import { IconContext } from 'react-icons/lib';
+import { IconContext } from 'react-icons';
+import { resolveAsset } from '../../utils/resolveAsset';
 
 const Navbar = ({ toggle }) => {
   const [scrollNav, setScrollNav] = useState(false);
@@ -33,7 +34,7 @@ const Navbar = ({ toggle }) => {
   return (
     <>
       <IconContext.Provider value={{ color: '#fff' }}>
-        <Nav scrollNav={scrollNav}>
+        <Nav $scrollNav={scrollNav}>
           <NavbarContainer>
             <Navlogo to='/' onClick={() => scroll.scrollToTop()}>
               JAEYOUNG KIM
@@ -59,12 +60,12 @@ const Navbar = ({ toggle }) => {
             </NavMenu>
             <NavBtnWrapper>
               <a
-                href={require('../../Resume_Jaeyoung_Kim.pdf')?.default}
+                href={resolveAsset(require('../../Resume_Jaeyoung_Kim.pdf'))}
                 target='_blank'
                 rel='noopener noreferrer'
                 download
               >
-                <NavBtn offset={document.documentElement.clientHeight * 0.1}>
+                <NavBtn>
                   RESUME
                 </NavBtn>
               </a>
