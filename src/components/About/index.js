@@ -49,15 +49,21 @@ const About = () => {
               <ImgWrap>
                 <Reveal
                   keyframes={[
-                    { opacity: 0, transform: 'perspective(400px) rotateY(90deg)' },
-                    { opacity: 1, transform: 'perspective(400px) rotateY(0deg)' },
+                    {
+                      opacity: 0,
+                      transform: 'perspective(400px) rotateY(90deg)',
+                    },
+                    {
+                      opacity: 1,
+                      transform: 'perspective(400px) rotateY(0deg)',
+                    },
                   ]}
                 >
                   <Bubble $bgCorlor={bgColor}>{currentBubble}</Bubble>
                 </Reveal>
                 <Img
                   src={resolveAsset(
-                    require(`../../images/about/me${photoNumber}.jpg`)
+                    require(`../../images/about/me${photoNumber}.jpg`),
                   )}
                   alt={'me'}
                   onClick={myNextPhoto}
@@ -97,13 +103,15 @@ const About = () => {
                   AI-assisted workflows across financial analytics, supply
                   management, and e-commerce platforms.
                 </Subtitle>
-                <Subtitle>
-                  Along with AWS, SQL/NoSQL databases, and Docker, the
-                  technologies below are what I&apos;ve been working with most.
-                </Subtitle>
                 <TechWrapper>
                   {technologies.map((tech, key) => (
-                    <TechIconWrapper key={key} href={tech.link} target='_blank'>
+                    <TechIconWrapper
+                      key={key}
+                      href={tech.link}
+                      target='_blank'
+                      rel='noreferrer'
+                      title={tech.name}
+                    >
                       <TechIcon src={tech.imgLink} alt={tech.name} />
                     </TechIconWrapper>
                   ))}

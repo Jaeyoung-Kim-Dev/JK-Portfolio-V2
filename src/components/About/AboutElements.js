@@ -136,11 +136,18 @@ export const Link = styled.a`
 
 export const TechWrapper = styled.div`
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+  align-items: center;
 `;
 
 export const TechIconWrapper = styled.a`
   padding: 0.5rem;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: scale(1.15);
+  }
 `;
 
 export const TechIcon = styled.img`
