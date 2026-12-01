@@ -1,5 +1,5 @@
 import React from 'react';
-import Zoom from 'react-reveal/Zoom';
+import { Cascade } from 'react-awesome-reveal';
 import Modal from 'react-modal';
 import projects from './projects.json';
 import {
@@ -87,13 +87,13 @@ const FilterModal = (props) => {
       closeTimeoutMS={150}
       contentLabel='Project Filter Modal'
     >
-      <Zoom cascade>
+      <Cascade from={{ opacity: 0, scale: 0.85 }}>
         <ProjectsH1>Filter Projects</ProjectsH1>
 
         <ModalCloseButton onClick={closeModal}>x</ModalCloseButton>
         <LangListWrapper>
           <LangFilterAll
-            filterLang={filterLang === 'All'}
+            $filterLang={filterLang === 'All'}
             onClick={() => filterLangHandler('All')}
           >
             All
@@ -104,7 +104,7 @@ const FilterModal = (props) => {
           {types.map((type, key) => (
             <LangList
               key={key}
-              filterLang={filterLang === type}
+              $filterLang={filterLang === type}
               onClick={() => filterLangHandler(type)}
             >
               {type}
@@ -116,7 +116,7 @@ const FilterModal = (props) => {
           {languages.map((language, key) => (
             <LangList
               key={key}
-              filterLang={filterLang === language}
+              $filterLang={filterLang === language}
               onClick={() => filterLangHandler(language)}
             >
               {language}
@@ -128,14 +128,14 @@ const FilterModal = (props) => {
           {technologies.map((lang, key) => (
             <LangList
               key={key}
-              filterLang={filterLang === lang}
+              $filterLang={filterLang === lang}
               onClick={() => filterLangHandler(lang)}
             >
               {lang}
             </LangList>
           ))}
         </LangListWrapper>
-      </Zoom>
+      </Cascade>
     </Modal>
   );
 };

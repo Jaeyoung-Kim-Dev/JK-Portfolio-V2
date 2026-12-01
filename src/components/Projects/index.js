@@ -63,7 +63,7 @@ const Projects = () => {
         <ProjectsH1>PROJECTS</ProjectsH1>
         <ProjectMenuWrapper>
           <ProjectFilterButtonWrapper
-            filterLang={filterLang}
+            $filterLang={filterLang}
             onClick={openModal}
           >
             <FaFilter /> {filterLang ? '' + filterLang : ' All'}

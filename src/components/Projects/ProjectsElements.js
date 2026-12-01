@@ -25,20 +25,15 @@ export const ProjectsWrapper = styled.div`
 `;
 
 export const ProjectsCardWrapper = styled.div`
-  /* margin: 0 auto; */
-  display: grid;
-  /* grid-template-columns: 1fr 1fr 1fr 1fr; */
-  align-items: center;
+  display: block;
   margin-left: 7vw;
   margin-right: 7vw;
   touch-action: pan-y;
   --ms-touch-action: pan-y;
-  /* grid-gap: 16px; */
 
-  @media screen and (max-width: 1000) {
-    margin-left: 0;
-    margin-right: 0;
-    /* grid-template-columns: 1fr 1fr 1fr; */
+  @media screen and (max-width: 1000px) {
+    margin-left: 4vw;
+    margin-right: 4vw;
   }
   /* 
   @media screen and (max-width: 768px) {
@@ -180,7 +175,7 @@ export const ProjectFilterButtonWrapper = styled.div`
   border-radius: 10px;
   border: 1px solid;
   border-radius: 4px;
-  color: ${({ filterLang }) => (filterLang !== 'All' ? '#8ebeef' : '#fff')};
+  color: ${({ $filterLang }) => ($filterLang !== 'All' ? '#8ebeef' : '#fff')};
   font-size: '1.2rem';
   margin-right: 15px;
   padding: 10px 10px 5px 10px;
@@ -370,8 +365,8 @@ export const LangList = styled.div`
   border-radius: 10px;
   text-align: center;
   /* cursor: pointer; */
-  background: ${({ filterLang }) => (filterLang ? '#8ebeef' : '#fff')};
-  /* transform: ${({ filterLang }) => (filterLang ? 'scale(1.1)' : '')}; */
+  background: ${({ $filterLang }) => ($filterLang ? '#8ebeef' : '#fff')};
+  /* transform: ${({ $filterLang }) => ($filterLang ? 'scale(1.1)' : '')}; */
   transition: all 0.3s ease-in-out;
 
   &:hover {
@@ -411,8 +406,8 @@ export const LangFilterAll = styled.div`
   letter-spacing: 3px;
   text-transform: uppercase;
   /* cursor: pointer; */
-  background: ${({ filterLang }) => (filterLang ? '#8ebeef' : '#fff')};
-  transform: ${({ filterLang }) => (filterLang ? 'scale(1.2)' : '')};
+  background: ${({ $filterLang }) => ($filterLang ? '#8ebeef' : '#fff')};
+  transform: ${({ $filterLang }) => ($filterLang ? 'scale(1.2)' : '')};
 
   &:hover {
     transform: scale(1.2);
